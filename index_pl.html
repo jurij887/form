@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formularz dla kandydatów</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #333; }
+        .question { margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #444; }
+        .options label { font-weight: normal; margin-bottom: 5px; cursor: pointer; }
+        .options input { margin-right: 10px; }
+        
+        /* Sekcje dynamiczne */
+        .dynamic-section { display: none; background: #f9f9f9; padding: 15px; border-left: 4px solid #007bff; margin-top: 10px; border-radius: 4px; }
+        
+        /* Dodatki */
+        .extra-field { display: none; margin-top: 10px; padding: 10px; background: #fff; border: 1px dashed #999; border-radius: 4px; }
+        
+        button { display: block; width: 100%; padding: 15px; background-color: #28a745; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; transition: background 0.3s; }
+        button:hover { background-color: #218838; }
+        .note { font-size: 12px; color: #666; margin-top: 5px; }
+        input[type="text"], select { width: 100%; padding: 8px; box-sizing: border-box; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; }
+        
+        /* Wyjaśnienia */
+        .info-text {
+            font-weight: normal;
+            font-size: 0.95em;
+            color: #555;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        ul { margin: 5px 0 10px 20px; font-size: 0.9em; color: #555; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Formularz dla kandydatów</h2>
+    <form id="substanceForm" action="https://formspree.io/f/mgobrnok" method="POST">
+        
+        <!-- Pytanie 1: Wybór substancji -->
+        <div class="question">
+            <label>1. Czy używasz którejkolwiek z poniższych substancji przynajmniej raz w roku?</label>
+            <div class="options">
+                <label><input type="checkbox" name="substances" value="Alkohol" onchange="toggleQuestions()"> Alkohol</label>
+                <label><input type="checkbox" name="substances" value="Marihuana" onchange="toggleQuestions()"> Marihuana</label>
+                <label><input type="checkbox" name="substances" value="Amfetamina/Metamfetamina" onchange="toggleQuestions()"> Amfetamina/Metamfetamina</label>
+                <label><input type="checkbox" name="substances" value="Kokaina" onchange="toggleQuestions()"> Kokaina</label>
+                <label><input type="checkbox" name="substances" value="Heroina" onchange="toggleQuestions()"> Heroina</label>
+                <label><input type="checkbox" name="substances" value="Papierosy" onchange="toggleQuestions()"> Papierosy</label>
+                <label><input type="checkbox" name="substances" value="Inne" onchange="toggleQuestions()"> Inne</label>
+            </div>
+        </div>
+
+        <!-- Dynamyczne sekcje dla każdej substancji -->
+
+        <!-- Alkohol -->
+        <div id="q-alkohol" class="dynamic-section">
+            <div class="question">
+                <label>Jak często średnio w roku używasz <strong>Alkoholu</strong>?</label>
+                <select name="freq-Alkohol" onchange="toggleExtraField('freq-alkohol-extra', this)">
+                    <option value="">-- Wybierz opcję --</option>
+                    <option value="Min. 1x, max. 2x w tygodniu">Min. 1x, max. 2x w tygodniu</option>
+                    <option value="3 i więcej razy w tygodniu">3 i więcej razy w tygodniu</option>
+                    <option value="Maks. 2x w miesiącu">Maks. 2x w miesiącu</option>
+                    <option value="Maks. 2x w roku">Maks. 2x w roku</option>
+                    <option value="Inne">Inne</option>
+                </select>
+                <div id="freq-alkohol-extra" class="extra-field">
+                    <label>Podaj dokładną częstotliwość:</label>
+                    <input type="text" name="extra_freq_Alkohol" placeholder="Np. 4x w tygodniu">
+                </div>
+            </div>
+        </div>
+
+        <!-- Marihuana -->
+        <div id="q-marihuana" class="dynamic-section">
+            <div class="question">
+                <label>Jak często średnio w roku używasz <strong>Marihuany</strong>?</label>
+                <select name="freq-Marihuana" onchange="toggleExtraField('freq-marihuana-extra', this)">
+                    <option value="">-- Wybierz opcję --</option>
+                    <option value="Min. 1x, max. 2x w tygodniu">Min. 1x, max. 2x w tygodniu</option>
+                    <option value="3 i więcej razy w tygodniu">3 i więcej razy w tygodniu</option>
+                    <option value="Maks. 2x w miesiącu">Maks. 2x w miesiącu</option>
+                    <option value="Maks. 2x w roku">Maks. 2x w roku</option>
+                    <option value="Inne">Inne</option>
+                </select>
+                <div id="freq-marihuana-extra" class="extra-field">
+                    <label>Podaj dokładną częstotliwość:</label>
+                    <input type="text" name="extra_freq_Marihuana" placeholder="Np. raz w tygodniu">
+                </div>
+            </div>
+        </div>
+
+        <!-- Amfetamina -->
+        <div id="q-amfetamin" class="dynamic-section">
+            <div class="question">
+                <label>Jak często średnio w roku używasz <strong>Amfetaminy/Metamfetaminy</strong>?</label>
+                <select name="freq-Amfetamin" onchange="toggleExtraField('freq-amfetamin-extra', this)">
+                    <option value="">-- Wybierz opcję --</option>
+                    <option value="Min. 1x, max. 2x w tygodniu">Min. 1x, max. 2x w tygodniu</option>
+                    <option value="3 i więcej razy w tygodniu">3 i więcej razy w tygodniu</option>
+                    <option value="Maks. 2x w miesiącu">Maks. 2x w miesiącu</option>
+                    <option value="Maks. 2x w roku">Maks. 2x w roku</option>
+                    <option value="Inne">Inne</option>
+                </select>
+                <div id="freq-amfetamin-extra" class="extra-field">
+                    <label>Podaj dokładną częstotliwość:</label>
+                    <input type="text" name="extra_freq_Amfetamin" placeholder="Np. raz w miesiącu">
+                </div>
+            </div>
+        </div>
+
+        <!-- Kokaina -->
+        <div id="q-kokain" class="dynamic-section">
+            <div class="question">
+                <label>Jak często średnio w roku używasz <strong>Kokainy</strong>?</label>
+                <select name="freq-Kokain" onchange="toggleExtraField('freq-kokain-extra', this)">
+                    <option value="">-- Wybierz opcję --</option>
+                    <option value="Min. 1x, max. 2x w tygodniu">Min. 1x, max. 2x w tygodniu</option>
+                    <option value="3 i więcej razy w tygodniu">3 i więcej razy w tygodniu</option>
+                    <option value="Maks. 2x w miesiącu">Maks. 2x w miesiącu</option>
+                    <option value="Maks. 2x w roku">Maks. 2x w roku</option>
+                    <option value="Inne">Inne</option>
+                </select>
+                <div id="freq-kokain-extra" class="extra-field">
+                    <label>Podaj dokładną częstotliwość:</label>
+                    <input type="text" name="extra_freq_Kokain" placeholder="Np. 2x w roku">
+                </div>
+            </div>
+        </div>
+
+        <!-- Heroina -->
+        <div id="q-heroin" class="dynamic-section">
+            <div class="question">
+                <label>Jak często średnio w roku używasz <strong>Heroiny</strong>?</label>
+                <select name="freq-Heroin" onchange="toggleExtraField('freq-heroin-extra', this)">
+                    <option value="">-- Wybierz opcję --</option>
+                    <option value="Min. 1x, max. 2x w tygodniu">Min. 1x, max. 2x w tygodniu</option>
+                    <option value="3 i więcej razy w tygodniu">3 i więcej razy w tygodniu</option>
+                    <option value="Maks. 2x w miesiącu">Maks. 2x w miesiącu</option>
+                    <option value="Maks. 2x w roku">Maks. 2x w roku</option>
+                    <option value="Inne">Inne</option>
+                </select>
+                <div id="freq-heroin-extra" class="extra-field">
+                    <label>Podaj dokładną częstotliwość:</label>
+                    <input type="text" name="extra_freq_Heroin" placeholder="Np. raz w tygodniu">
+                </div>
+            </div>
+        </div>
+
+        <!-- Papierosy -->
+        <div id="q-cigarety" class="dynamic-section">
+            <div class="question">
+                <label>Jak często średnio palisz <strong>Papierosy</strong>?</label>
+                <select name="freq-Cigarety" onchange="toggleExtraField('freq-cigarety-extra', this)">
+                    <option value="">-- Wybierz opcję --</option>
+                    <option value="Min. 1x, max. 2x w tygodniu">Min. 1x, max. 2x w tygodniu</option>
+                    <option value="3 i więcej razy w tygodniu">3 i więcej razy w tygodniu</option>
+                    <option value="Maks. 2x w miesiącu">Maks. 2x w miesiącu</option>
+                    <option value="Maks. 2x w roku">Maks. 2x w roku</option>
+                    <option value="Inne">Inne</option>
+                </select>
+                <div id="freq-cigarety-extra" class="extra-field">
+                    <label>Podaj dokładną częstotliwość (np. liczba sztuk dziennie):</label>
+                    <input type="text" name="extra_freq_Cigarety" placeholder="Np. 10 sztuk dziennie">
+                </div>
+            </div>
+        </div>
+
+        <!-- Inne -->
+        <div id="q-ine" class="dynamic-section">
+            <div class="question">
+                <label>Jak często średnio w roku używasz <strong>Innych substancji</strong>?</label>
+                <select name="freq-Ine" onchange="toggleExtraField('freq-ine-extra', this)">
+                    <option value="">-- Wybierz opcję --</option>
+                    <option value="Min. 1x, max. 2x w tygodniu">Min. 1x, max. 2x w tygodniu</option>
+                    <option value="3 i więcej razy w tygodniu">3 i więcej razy w tygodniu</option>
+                    <option value="Maks. 2x w miesiącu">Maks. 2x w miesiącu</option>
+                    <option value="Maks. 2x w roku">Maks. 2x w roku</option>
+                    <option value="Inne">Inne</option>
+                </select>
+                <div id="freq-ine-extra" class="extra-field">
+                    <label>Podaj dokładną częstotliwość:</label>
+                    <input type="text" name="extra_freq_Ine" placeholder="Np. 5x w miesiącu">
+                </div>
+            </div>
+            <div class="question" style="margin-top: 15px;">
+                <label>Nazwa innej substancji:</label>
+                <input type="text" name="other_name" placeholder="Np. CBD, Kawa, itp.">
+            </div>
+        </div>
+
+        <!-- Pytanie 2: Oszczędności -->
+        <div class="question">
+            <label>2. Czy masz jakieś oszczędności?</label>
+            <select name="savings">
+                <option value="">-- Wybierz opcję --</option>
+                <option value="0-999 €">0 - 999 €</option>
+                <option value="1000-2000 €">1000 - 2000 €</option>
+                <option value="2000-3000 €">2000 - 3000 €</option>
+                <option value="3000 € i więcej">3000 € i więcej</option>
+            </select>
+        </div>
+
+        <!-- Pytanie 3: Zaliczka -->
+        <div class="question">
+            <label>3. Czy jesteś gotowy wpłacić zaliczkę (borg)?</label>
+            <select name="deposit_willingness">
+                <option value="">-- Wybierz opcję --</option>
+                <option value="0">0 (Nie)</option>
+                <option value="1 tygodniowy czynsz">1 tygodniowy czynsz</option>
+                <option value="2 tygodniowy czynsz">2 tygodniowe czynsze</option>
+                <option value="3 tygodniowy czynsz">3 tygodniowe czynsze</option>
+                <option value="4 tygodniowy czynsz">4 tygodniowe czynsze</option>
+            </select>
+        </div>
+
+        <!-- Pytanie 4: Alarm -->
+        <div class="question">
+            <label>4. W domu znajduje się dymowy alarm przeciwpożarowy, który uruchamia się dymem i wydaje bardzo głośny, nieprzyjemny dźwięk (czasem rano, czasem w nocy). Czy akceptujesz taki alarm w domu?</label>
+            <select name="alarm_acceptance">
+                <option value="">-- Wybierz opcję --</option>
+                <option value="Tak">Tak</option>
+                <option value="Nie">Nie</option>
+            </select>
+        </div>
+
+        <!-- Pytanie 5: Prysznic -->
+        <div class="question">
+            <label>5. Jak często średnio w tygodniu bierzesz prysznic?</label>
+            <select name="shower_frequency">
+                <option value="">-- Wybierz opcję --</option>
+                <option value="12 i więcej razy">12 i więcej razy</option>
+                <option value="7-12 razy">7-12 razy</option>
+                <option value="7 razy">7 razy</option>
+                                <option value="4-7 razy">4-7 razy</option>
+                <option value="3 razy i mniej">3 razy i mniej</option>
+            </select>
+        </div>
+
+        <!-- Pytanie 6: Internet, pralka, suszarka -->
+        <div class="question">
+            <label>6. W domu znajduje się internet, pralka i suszarka do ubrań. Możesz używać ich na własny rachunek (nie są wliczone w czynsz). Czynsz obejmuje tylko nocleg w łóżku jednoosobowym, wodę, prąd i ciepło (jeśli jest zimno). Czy akceptujesz to?</label>
+            <select name="amenities_acceptance">
+                <option value="">-- Wybierz opcję --</option>
+                <option value="Tak">Tak</option>
+                <option value="Nie">Nie</option>
+            </select>
+        </div>
+
+        <!-- Pytanie 7: Sortowanie odpadów -->
+        <div class="question">
+            <label>7. Sortowanie odpadów</label>
+            <p class="info-text">
+                W domu musimy sortować odpady. W przeciwnym razie smary nie zostaną wywiezione, zostaną nam pełne kosze do wyrzucenia, a nam grozi kara. 
+                Szczególnie segregujemy: <strong>papier, plastik, bio odpady i szkło</strong>. 
+                Kosz na ubrania lub ręczniki znajduje się poza domem, maksymalnie w odległości 1 km.
+            </p>
+            <label style="margin-top: 10px;">Czy akceptujesz te zasady sortowania odpadów?</label>
+            <select name="waste_sorting">
+                <option value="">-- Wybierz opcję --</option>
+                <option value="Tak">Tak</option>
+                <option value="Nie">Nie</option>
+            </select>
+        </div>
+
+        <!-- Pytanie 8: Usługa sprzątania -->
+        <div class="question">
+            <label>8. Usługa sprzątania</label>
+            <p class="info-text">
+                Każdy członek gospodarstwa ma <strong>jeden pełny tydzień sprzątania</strong> w zależności od harmonogramu. 
+                Usługa obejmuje:
+                <ul style="margin: 5px 0 10px 20px; font-size: 0.9em; color: #555;">
+                    <li>Codzienne zmywanie podłóg na parterze,</li>
+                    <li>Wykonywanie małych koszy w domu do dużych koszy na zewnątrz,</li>
+                    <li>Raz w tygodniu (w weekend) zmywanie toalety na parterze i łazienki na pierwszym piętrze,</li>
+                    <li>Powietrzanie całego parteru i korytarza w całym domu.</li>
+                </ul>
+            </p>
+            <label style="margin-top: 10px;">Czy akceptujesz tę usługę sprzątania?</label>
+            <select name="cleaning_duty">
+                <option value="">-- Wybierz opcję --</option>
+                <option value="Tak">Tak</option>
+                <option value="Nie">Nie</option>
+            </select>
+        </div>
+
+        <!-- Pytanie 9: Ograniczenia dla gości -->
+        <div class="question">
+            <label>9. Ograniczenia dla gości</label>
+            <p class="info-text">
+                Odbiór gości jest dozwolony <strong>tylko z wcześniejszym powiadomieniem i zgodą</strong>. 
+                Ten sam samozwój (samosprawiedliwość) obowiązuje tylko <strong>do godz. 22:00</strong>, chyba że zostanie to inaczej ustalone.
+            </p>
+            <label style="margin-top: 10px;">Czy zgadzasz się na te warunki dotyczące gości?</label>
+            <select name="visitors_rule">
+                <option value="">-- Wybierz opcję --</option>
+                <option value="Tak">Tak</option>
+                <option value="Nie">Nie</option>
+            </select>
+        </div>
+<!-- Pytanie 10: Imię i nazwisko -->
+<div class="question">
+    <label>10. Twoje imię i nazwisko</label>
+    <input type="text" name="full_name" placeholder="Np. Jan Kowalski" required>
+</div>
+
+        <button type="submit">Wyślij odpowiedzi</button>
+        <p class="note">* Po kliknięciu otworzy się Twoja skrzynka pocztowa z przygotowaną odpowiedzią.</p>
+    </form>
+</div>
+
+<script>
+    // 1. Logika dla dynamicznych sekcji
+    function toggleQuestions() {
+        const checkboxes = document.querySelectorAll('input[name="substances"]:checked');
+        const selected = Array.from(checkboxes).map(cb => cb.value);
+
+        const substancesMap = {
+            "Alkohol": "q-alkohol",
+            "Marihuana": "q-marihuana",
+            "Amfetamina/Metamfetamina": "q-amfetamin",
+            "Kokaina": "q-kokain",
+            "Heroina": "q-heroin",
+            "Papierosy": "q-cigarety",
+            "Inne": "q-ine"
+        };
+
+        for (let substance in substancesMap) {
+            const section = document.getElementById(substancesMap[substance]);
+            if (selected.includes(substance)) {
+                section.style.display = "block";
+                checkExtraFields(substance);
+            } else {
+                section.style.display = "none";
+            }
+        }
+    }
+
+    // 2. Logika dla pola tekstowego "Inne"
+    function toggleExtraField(extraFieldId, selectElement) {
+        const extraField = document.getElementById(extraFieldId);
+        if (selectElement.value === "Inne") {
+            extraField.style.display = "block";
+        } else {
+            extraField.style.display = "none";
+        }
+    }
+
+    function checkExtraFields(substance) {
+        const map = {
+            "Alkohol": "q-alkohol",
+            "Marihuana": "q-marihuana",
+            "Amfetamina/Metamfetamina": "q-amfetamin",
+            "Kokaina": "q-kokain",
+            "Heroina": "q-heroin",
+            "Papierosy": "q-cigarety",
+            "Inne": "q-ine"
+        };
+        
+        const sectionId = map[substance];
+        const select = document.querySelector(`#${sectionId} select`);
+        if (select && select.value === "Inne") {
+            let specificExtraId = '';
+            if(select.name.includes('Alkohol')) specificExtraId = 'freq-alkohol-extra';
+            if(select.name.includes('Marihuana')) specificExtraId = 'freq-marihuana-extra';
+            if(select.name.includes('Amfetamin')) specificExtraId = 'freq-amfetamin-extra';
+            if(select.name.includes('Kokain')) specificExtraId = 'freq-kokain-extra';
+            if(select.name.includes('Heroina')) specificExtraId = 'freq-heroin-extra';
+            if(select.name.includes('Papierosy')) specificExtraId = 'freq-cigarety-extra';
+            if(select.name.includes('Ine')) specificExtraId = 'freq-ine-extra';
+
+            if(specificExtraId) {
+                toggleExtraField(specificExtraId, select);
+            }
+        }
+    }
+</script>
+</body>
+</html>

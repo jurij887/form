@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Form</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #333; }
+        .question { margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #444; }
+        .options label { font-weight: normal; margin-bottom: 5px; cursor: pointer; }
+        .options input { margin-right: 10px; }
+        
+        /* Dynamic sections */
+        .dynamic-section { display: none; background: #f9f9f9; padding: 15px; border-left: 4px solid #007bff; margin-top: 10px; border-radius: 4px; }
+        
+        /* Extra fields */
+        .extra-field { display: none; margin-top: 10px; padding: 10px; background: #fff; border: 1px dashed #999; border-radius: 4px; }
+        
+        button { display: block; width: 100%; padding: 15px; background-color: #28a745; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; transition: background 0.3s; }
+        button:hover { background-color: #218838; }
+        .note { font-size: 12px; color: #666; margin-top: 5px; }
+        input[type="text"], select { width: 100%; padding: 8px; box-sizing: border-box; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; }
+        
+        /* Explanations */
+        .info-text {
+            font-weight: normal;
+            font-size: 0.95em;
+            color: #555;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        ul { margin: 5px 0 10px 20px; font-size: 0.9em; color: #555; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Application Form</h2>
+    <form id="substanceForm" action="https://formspree.io/f/mgobrnok" method="POST">
+        
+        <!-- Question 1: Substance selection -->
+        <div class="question">
+            <label>1. Do you use any of the following substances at least once a year?</label>
+            <div class="options">
+                <label><input type="checkbox" name="substances" value="Alcohol" onchange="toggleQuestions()"> Alcohol</label>
+                <label><input type="checkbox" name="substances" value="Marijuana" onchange="toggleQuestions()"> Marijuana</label>
+                <label><input type="checkbox" name="substances" value="Amphetamine/Methamphetamine" onchange="toggleQuestions()"> Amphetamine/Methamphetamine</label>
+                <label><input type="checkbox" name="substances" value="Cocaine" onchange="toggleQuestions()"> Cocaine</label>
+                <label><input type="checkbox" name="substances" value="Heroin" onchange="toggleQuestions()"> Heroin</label>
+                <label><input type="checkbox" name="substances" value="Cigarettes" onchange="toggleQuestions()"> Cigarettes</label>
+                <label><input type="checkbox" name="substances" value="Other" onchange="toggleQuestions()"> Other</label>
+            </div>
+        </div>
+
+        <!-- Dynamic sections for each substance -->
+
+        <!-- Alcohol -->
+        <div id="q-alcohol" class="dynamic-section">
+            <div class="question">
+                <label>How often on average in a year do you use <strong>Alcohol</strong>?</label>
+                <select name="freq-Alcohol" onchange="toggleExtraField('freq-alcohol-extra', this)">
+                    <option value="">-- Choose option --</option>
+                    <option value="Min. 1x, max. 2x per week">Min. 1x, max. 2x per week</option>
+                    <option value="3 or more times per week">3 or more times per week</option>
+                    <option value="Max. 2x per month">Max. 2x per month</option>
+                    <option value="Max. 2x per year">Max. 2x per year</option>
+                    <option value="Other">Other</option>
+                </select>
+                <div id="freq-alcohol-extra" class="extra-field">
+                    <label>Specify exact frequency:</label>
+                    <input type="text" name="extra_freq_Alcohol" placeholder="e.g., 4x per week">
+                </div>
+            </div>
+        </div>
+
+        <!-- Marijuana -->
+        <div id="q-marijuana" class="dynamic-section">
+            <div class="question">
+                <label>How often on average in a year do you use <strong>Marijuana</strong>?</label>
+                <select name="freq-Marijuana" onchange="toggleExtraField('freq-marijuana-extra', this)">
+                    <option value="">-- Choose option --</option>
+                    <option value="Min. 1x, max. 2x per week">Min. 1x, max. 2x per week</option>
+                    <option value="3 or more times per week">3 or more times per week</option>
+                    <option value="Max. 2x per month">Max. 2x per month</option>
+                    <option value="Max. 2x per year">Max. 2x per year</option>
+                    <option value="Other">Other</option>
+                </select>
+                <div id="freq-marijuana-extra" class="extra-field">
+                    <label>Specify exact frequency:</label>
+                    <input type="text" name="extra_freq_Marijuana" placeholder="e.g., once per week">
+                </div>
+            </div>
+        </div>
+
+        <!-- Amphetamine -->
+        <div id="q-amphetamine" class="dynamic-section">
+            <div class="question">
+                <label>How often on average in a year do you use <strong>Amphetamine/Methamphetamine</strong>?</label>
+                <select name="freq-Amphetamine" onchange="toggleExtraField('freq-amphetamine-extra', this)">
+                    <option value="">-- Choose option --</option>
+                    <option value="Min. 1x, max. 2x per week">Min. 1x, max. 2x per week</option>
+                    <option value="3 or more times per week">3 or more times per week</option>
+                    <option value="Max. 2x per month">Max. 2x per month</option>
+                    <option value="Max. 2x per year">Max. 2x per year</option>
+                    <option value="Other">Other</option>
+                </select>
+                <div id="freq-amphetamine-extra" class="extra-field">
+                    <label>Specify exact frequency:</label>
+                    <input type="text" name="extra_freq_Amphetamine" placeholder="e.g., once per month">
+                </div>
+            </div>
+        </div>
+
+        <!-- Cocaine -->
+        <div id="q-cocaine" class="dynamic-section">
+            <div class="question">
+                <label>How often on average in a year do you use <strong>Cocaine</strong>?</label>
+                <select name="freq-Cocaine" onchange="toggleExtraField('freq-cocaine-extra', this)">
+                    <option value="">-- Choose option --</option>
+                    <option value="Min. 1x, max. 2x per week">Min. 1x, max. 2x per week</option>
+                    <option value="3 or more times per week">3 or more times per week</option>
+                    <option value="Max. 2x per month">Max. 2x per month</option>
+                    <option value="Max. 2x per year">Max. 2x per year</option>
+                    <option value="Other">Other</option>
+                </select>
+                <div id="freq-cocaine-extra" class="extra-field">
+                    <label>Specify exact frequency:</label>
+                    <input type="text" name="extra_freq_Cocaine" placeholder="e.g., 2x per year">
+                </div>
+            </div>
+        </div>
+
+        <!-- Heroin -->
+        <div id="q-heroin" class="dynamic-section">
+            <div class="question">
+                <label>How often on average in a year do you use <strong>Heroin</strong>?</label>
+                <select name="freq-Heroin" onchange="toggleExtraField('freq-heroin-extra', this)">
+                    <option value="">-- Choose option --</option>
+                    <option value="Min. 1x, max. 2x per week">Min. 1x, max. 2x per week</option>
+                    <option value="3 or more times per week">3 or more times per week</option>
+                    <option value="Max. 2x per month">Max. 2x per month</option>
+                    <option value="Max. 2x per year">Max. 2x per year</option>
+                    <option value="Other">Other</option>
+                </select>
+                <div id="freq-heroin-extra" class="extra-field">
+                    <label>Specify exact frequency:</label>
+                    <input type="text" name="extra_freq_Heroin" placeholder="e.g., once per week">
+                </div>
+            </div>
+        </div>
+
+        <!-- Cigarettes -->
+        <div id="q-cigarettes" class="dynamic-section">
+            <div class="question">
+                <label>How often on average do you smoke <strong>Cigarettes</strong>?</label>
+                <select name="freq-Cigarettes" onchange="toggleExtraField('freq-cigarettes-extra', this)">
+                    <option value="">-- Choose option --</option>
+                    <option value="Min. 1x, max. 2x per week">Min. 1x, max. 2x per week</option>
+                    <option value="3 or more times per week">3 or more times per week</option>
+                    <option value="Max. 2x per month">Max. 2x per month</option>
+                    <option value="Max. 2x per year">Max. 2x per year</option>
+                    <option value="Other">Other</option>
+                </select>
+                <div id="freq-cigarettes-extra" class="extra-field">
+                    <label>Specify exact frequency (e.g., number of cigarettes per day):</label>
+                    <input type="text" name="extra_freq_Cigarettes" placeholder="e.g., 10 cigarettes per day">
+                </div>
+            </div>
+        </div>
+
+        <!-- Other -->
+        <div id="q-other" class="dynamic-section">
+            <div class="question">
+                <label>How often on average in a year do you use <strong>Other substances</strong>?</label>
+                <select name="freq-Other" onchange="toggleExtraField('freq-other-extra', this)">
+                    <option value="">-- Choose option --</option>
+                    <option value="Min. 1x, max. 2x per week">Min. 1x, max. 2x per week</option>
+                    <option value="3 or more times per week">3 or more times per week</option>
+                    <option value="Max. 2x per month">Max. 2x per month</option>
+                    <option value="Max. 2x per year">Max. 2x per year</option>
+                    <option value="Other">Other</option>
+                </select>
+                <div id="freq-other-extra" class="extra-field">
+                    <label>Specify exact frequency:</label>
+                    <input type="text" name="extra_freq_Other" placeholder="e.g., 5x per month">
+                </div>
+            </div>
+            <div class="question" style="margin-top: 15px;">
+                <label>Name of other substance:</label>
+                <input type="text" name="other_name" placeholder="e.g., CBD, Coffee, etc.">
+            </div>
+        </div>
+
+        <!-- Question 2: Savings -->
+        <div class="question">
+            <label>2. Do you have any savings?</label>
+            <select name="savings">
+                <option value="">-- Choose option --</option>
+                <option value="0-999 €">0 - 999 €</option>
+                <option value="1000-2000 €">1000 - 2000 €</option>
+                <option value="2000-3000 €">2000 - 3000 €</option>
+                <option value="3000 € or more">3000 € or more</option>
+            </select>
+        </div>
+
+        <!-- Question 3: Deposit -->
+        <div class="question">
+            <label>3. Are you ready to pay a deposit?</label>
+            <select name="deposit_willingness">
+                <option value="">-- Choose option --</option>
+                <option value="0">0 (No)</option>
+                <option value="1 week rent">1 week rent</option>
+                <option value="2 weeks rent">2 weeks rent</option>
+                <option value="3 weeks rent">3 weeks rent</option>
+                <option value="4 weeks rent">4 weeks rent</option>
+            </select>
+        </div>
+
+        <!-- Question 4: Smoke alarm -->
+        <div class="question">
+            <label>4. There is a smoke alarm in the house that activates with smoke and produces a very loud, unpleasant sound (sometimes in the morning, sometimes at night). Do you accept this alarm in the house?</label>
+            <select name="alarm_acceptance">
+                <option value="">-- Choose option --</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+        </div>
+
+        <!-- Question 5: Shower frequency -->
+        <div class="question">
+            <label>5. How often on average per week do you take a shower?</label>
+            <select name="shower_frequency">
+                <option value="">-- Choose option --</option>
+                <option value="12 or more times">12 or more times</option>
+                <option value="7-12 times">7-12 times</option>
+                <option value="7 times">7 times</option>
+                <option value="4-7 times">4-7 times</option>
+                <option value="3 times or less">3 times or less</option>
+            </select>
+        </div>
+
+        <!-- Question 6: Internet, washing machine, dryer -->
+        <div class="question">
+            <label>6. The house has internet, a washing machine, and a dryer. You can use them at your own cost (not included in the rent). Rent includes only a single-occupancy bed, water, electricity, and heating (if cold). Do you accept this?</label>
+            <select name="amenities_acceptance">
+                <option value="">-- Choose option --</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+        </div>
+
+        <!-- Question 7: Waste sorting -->
+        <div class="question">
+            <label>7. Waste sorting</label>
+            <p class="info-text">
+                In the house we must sort waste. Otherwise the garbage collectors won't come, they'll leave us full bins, and we risk a fine.
+                We sort separately: <strong>paper, plastic, bio waste, and glass</strong>.
+                The bin for clothes or rags is outside the house, at most 1 km away.
+            </p>
+            <label style="margin-top: 10px;">Do you accept these waste sorting rules?</label>
+            <select name="waste_sorting">
+                <option value="">-- Choose option --</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+        </div>
+
+        <!-- Question 8: Cleaning service -->
+        <div class="question">
+            <label>8. Cleaning service</label>
+            <p class="info-text">
+                Every house member has <strong>one full week of cleaning duty</strong> according to a schedule.
+                The service includes:
+                <ul style="margin: 5px 0 10px 20px; font-size: 0.9em; color: #555;">
+                    <li>Daily mopping of the ground floor,</li>
+                    <li>Emptying small bins into large bins outside,</li>
+                    <li>Once a week (weekend) cleaning the toilet on the ground floor and the bathroom on the first floor,</li>
+                    <li>Airing the whole ground floor and hallway throughout the house.</li>
+                </ul>
+            </p>
+            <label style="margin-top: 10px;">Do you accept this cleaning service?</label>
+            <select name="cleaning_duty">
+                <option value="">-- Choose option --</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+        </div>
+
+        <!-- Question 9: Visitor restrictions -->
+        <div class="question">
+            <label>9. Visitor restrictions</label>
+            <p class="info-text">
+                Visitors are allowed <strong>only with prior notice and consent</strong>.
+                This same rule applies only <strong>until 10:00 PM</strong>, unless otherwise agreed.
+            </p>
+            <label style="margin-top: 10px;">Do you agree to these visitor rules?</label>
+            <select name="visitors_rule">
+                <option value="">-- Choose option --</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+        </div>
+<!-- Question 10: Full name -->
+<div class="question">
+    <label>10. Your full name (first and last name)</label>
+    <input type="text" name="full_name" placeholder="e.g., John Smith" required>
+</div>
+
+        <button type="submit">Send answers</button>
+        <p class="note">* Clicking will open your email inbox with the prepared response.</p>
+    </form>
+</div>
+
+<script>
+    // 1. Logic for dynamic sections
+    const substancesMap = {
+        "Alcohol": "q-alcohol",
+        "Marijuana": "q-marijuana",
+        "Amphetamine/Methamphetamine": "q-amphetamine",
+        "Cocaine": "q-cocaine",
+        "Heroin": "q-heroin",
+        "Cigarettes": "q-cigarettes",
+        "Other": "q-other"
+    };
+
+    function toggleQuestions() {
+        const checkboxes = document.querySelectorAll('input[name="substances"]:checked');
+        const selected = Array.from(checkboxes).map(cb => cb.value);
+
+        for (let substance in substancesMap) {
+            const section = document.getElementById(substancesMap[substance]);
+            if (selected.includes(substance)) {
+                section.style.display = "block";
+            } else {
+                section.style.display = "none";
+            }
+        }
+    }
+
+    // 2. Logic for "Other" text field
+    function toggleExtraField(extraFieldId, selectElement) {
+        const extraField = document.getElementById(extraFieldId);
+        if (selectElement.value === "Other") {
+            extraField.style.display = "block";
+        } else {
+            extraField.style.display = "none";
+        }
+    }
+
+    // Initialize - hide all dynamic sections on page load
+    function init() {
+        for (let substance in substancesMap) {
+            const section = document.getElementById(substancesMap[substance]);
+            if (section) {
+                section.style.display = "none";
+            }
+        }
+    }
+
+    // Call init on page load
+    init();
+</script>
+
+</body>
+</html>
